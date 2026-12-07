@@ -1,95 +1,133 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Diário de Hábitos e Bem-Estar</title>
-        <link rel ="stylesheet" href="diario.css">
-        <script src="diario.js" defer></script>
-    </head>    
-    <body>
-        
-        <header class="barra-superior">      
-            <div class="logo">
-                <img src="logohealthabits.png" alt="Logo do site">
-                <div class="texto-logo">
-                    <h1>HEALTHABITS</h1>
-                    <span>Hábitos e Bem-Estar</span>
-                </div>
-            </div>          
-            <div class="acoes-topo" aria-live="polite">
-                <div class="sequencia">
-                    <span>Sequência</span>
-                    <strong id="resumo-sequencia">0 Dias</strong>
-                </div>
-                <button type="button" id="tema-botao">Tema Escuro</button>
-            </div>       
-        </header>
-        
-        <main class="geral">
-            <section class="faixa-de-resumo" aria-live="polite" aria-label="Médias semanais">                
-                <article class="resumo-semanal">
-                    <span class="resumo-titulo">Média Semanal de Estudo</span>
-                    <strong class="resumo-valor" id="resumo-estudo">0.0 h</strong>
-                </article>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diário de Hábitos e Bem-Estar</title>
+  <link rel="stylesheet" href="diario.css">
+  <script src="diario.js" defer></script>
+</head>
+<body>
+  <header class="barra-superior">
+    <div class="logo">
+      <img src="logohealthabits.png" alt="Logo do site Healthabits">
+      <div class="texto-logo">
+        <h1>HEALTHABITS</h1>
+        <span>Hábitos e Bem-Estar</span>
+      </div>
+    </div>
+    <div class="acoes-topo" aria-live="polite">
+      <div class="sequencia">
+        <span>Sequência</span>
+        <strong id="resumo-sequencia">0 Dias</strong>
+      </div>
+      <button type="button" id="tema-botao">Tema Escuro</button>
+    </div>
+  </header>
 
-                <article class="resumo-semanal">
-                    <span class="resumo-titulo">Média Semanal de Sono</span>
-                    <strong class="resumo-valor" id="resumo-sono">0.0 h</strong>
-                </article>
+  <main class="geral">
+    <div id="tela-inicio" class="tela">
+      <section class="faixa-de-resumo" aria-live="polite" aria-label="Médias semanais">
+        <article class="resumo-semanal">
+          <span class="resumo-titulo">Média Semanal de Estudo</span>
+          <strong class="resumo-valor" id="resumo-estudo">0.0 h</strong>
+        </article>
 
-                <article class="resumo-semanal">
-                    <span class="resumo-titulo">Média Semanal de Hidratação</span>
-                    <strong class="resumo-valor" id="resumo-hidratacao">0.0 L</strong>
-                </article>
-            </section>
-            <section class="bloco-checkin">
-      <h2>Check-in Diário</h2>
+        <article class="resumo-semanal">
+          <span class="resumo-titulo">Média Semanal de Sono</span>
+          <strong class="resumo-valor" id="resumo-sono">0.0 h</strong>
+        </article>
 
-      <div id="etapa-inicial">
-        <button type="button" id="botao-checkin-do-dia" class="botao-checkin">Adicionar Check-in Diário</button>
+        <article class="resumo-semanal">
+          <span class="resumo-titulo">Média Semanal de Hidratação</span>
+          <strong class="resumo-valor" id="resumo-hidratacao">0.0 L</strong>
+        </article>
+
+        <article class="resumo-semanal">
+          <span class="resumo-titulo">Exercício na Semana</span>
+          <strong class="resumo-valor" id="resumo-exercicio">0 vezes</strong>
+        </article>
+      </section>
+
+      <section class="menu-principal">
+        <div class="botoes-iniciais">
+          <button type="button" id="botao-checkin-do-dia" class="botao-checkin">Adicionar Check-in Diário</button>
+          <button type="button" id="botao-ver-historico" class="botao-secundario">Ver Histórico de Check-ins</button>
+        </div>
+      </section>
+    </div>
+
+    <section id="tela-checkin" class="bloco-checkin" hidden>
+      <div class="topo-tela">
+        <button type="button" id="botao-voltar-checkin" class="botao-secundario">← Voltar ao Início</button>
       </div>
 
-      <form id="form-habitos" hidden>
+      <form id="form-habitos">
         <div class="entrada-de-dados">
-          <div class="campo">
-            <label for="campo-data">Data</label>
-            <input type="date" id="campo-data" required>
+          <div class="locais">
+            <label for="local-data">Data</label>
+            <input type="date" id="local-data" required>
           </div>
-          <div class="campo">
-            <label for="campo-estudo">Estudo (h)</label>
-            <input type="number" id="campo-estudo" min="0" max="24" step="0.5" placeholder="0.0" required>
+          <div class="locais">
+            <label for="local-estudo">Estudo (h)</label>
+            <input type="number" id="local-estudo" min="0" max="24" step="0.5" placeholder="0.0" required>
           </div>
-          <div class="campo">
-            <label for="campo-sono">Sono (h)</label>
-            <input type="number" id="campo-sono" min="0" max="24" step="0.5" placeholder="0.0" required>
+          <div class="locais">
+            <label for="local-sono">Sono (h)</label>
+            <input type="number" id="local-sono" min="0" max="24" step="0.5" placeholder="0.0" required>
           </div>
-          <div class="campo">
-            <label for="campo-agua">Água (L)</label>
-            <input type="number" id="campo-agua" min="0" max="15" step="0.1" placeholder="0.0" required>
+          <div class="locais">
+            <label for="local-agua">Água (L)</label>
+            <input type="number" id="local-agua" min="0" max="15" step="0.1" placeholder="0.0" required>
           </div>
         </div>
 
         <div class="linha-secundaria">
-          <label class="check-exercicio" for="campo-exercicio">
-            <input type="checkbox" id="campo-exercicio">
+          <label class="check-exercicio" for="local-exercicio">
+            <input type="checkbox" id="local-exercicio">
             <span>Exercício físico concluído</span>
           </label>
-          <div class="campo campo-nota">
-            <label for="campo-obs">Descrição do Dia (opcional)</label>
-            <input type="text" id="campo-obs" placeholder="Ex.: Revisão de Biologia + caminhada">
+          <div class="locais local-nota">
+            <label for="local-obs">Descrição do Dia (opcional)</label>
+            <input type="text" id="local-obs">
           </div>
         </div>
 
         <p id="mensagem-erro" class="mensagem-erro" role="alert"></p>
 
         <div class="acoes-form">
-          <button type="button" id="btn-cancelar-checkin" class="btn-secundario">Cancelar</button>
-          <button type="submit" class="btn-checkin">Registrar Check-in</button>
+          <button type="submit" class="botao-checkin">Registrar Check-in</button>
         </div>
       </form>
     </section>
 
-        </main>
-    </body>
+    <div id="tela-historico" class="area-historico" hidden>
+      <div class="topo-tela">
+        <h2>Histórico de Check-ins</h2>
+        <button type="button" id="botao-voltar-historico" class="botao-secundario">Voltar ao Início</button>
+      </div>
+
+      <section class="filtro-checkin" aria-label="Filtrar check-ins">
+        <div class="local">
+          <label for="local-busca">Buscar por descrição ou data</label>
+          <input type="search" id="local-busca">
+        </div>
+        <div class="local">
+          <label for="filtro-categoria">Filtrar por hábito</label>
+          <select id="filtro-categoria">
+            <option value="todos">Todos os check-ins</option>
+            <option value="completo">Dia completo (4/4 metas)</option>
+            <option value="exercicio">Com exercício físico</option>
+            <option value="sono-bom">Sono adequado (&ge; 7h)</option>
+            <option value="meta-agua">Hidratação (&ge; 2L)</option>
+          </select>
+        </div>
+      </section>
+
+      <section aria-label="Lista de check-ins salvos">
+        <div id="lista-registros" class="entrada-checkins"></div>
+      </section>
+    </div>
+  </main>
+</body>
 </html>
