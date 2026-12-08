@@ -26,6 +26,7 @@
   </header>
 
   <main class="geral">
+    <!-- [IA #01] Consultei o Gemini sobre como alternar 3 telas no mesmo HTML sem eventos inline e mantendo acessibilidade; usei o atributo hidden e aria-live. -->
     <div id="tela-inicio" class="tela">
       <section class="faixa-de-resumo" aria-live="polite" aria-label="Médias semanais">
         <article class="resumo-semanal">
@@ -59,10 +60,11 @@
 
     <section id="tela-checkin" class="bloco-checkin" hidden>
       <div class="topo-tela">
-        <button type="button" id="botao-voltar-checkin" class="botao-secundario">← Voltar ao Início</button>
+        <button type="button" id="botao-voltar-checkin" class="botao-secundario">Voltar ao Início</button>
       </div>
 
       <form id="form-habitos">
+        <!-- [IA #02] Consultei o Gemini sobre atributos de validação nativa em inputs numéricos (step, min, max) e role="alert" para mensagens de erro acessíveis. -->
         <div class="entrada-de-dados">
           <div class="locais">
             <label for="local-data">Data</label>

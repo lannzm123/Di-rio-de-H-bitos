@@ -1,5 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap');
 
+/* [IA #03] Consultei o Gemini sobre como estruturar variáveis CSS em :root e sobrescrevê-las com uma classe no body para o tema escuro. */
 :root {
   --cor-fundo: #f5ebd6;
   --cor-card: #fffaf0;
@@ -36,6 +37,7 @@ body {
   display: none !important;
 }
 
+/* [IA #04] Consultei o Gemini para ajustar o espaçamento do body com cabeçalho fixo (position: fixed) no desktop e no mobile (@media). */
 .barra-superior {
   position: fixed;
   top: 10px;
@@ -95,6 +97,7 @@ button {
 
 button:hover { opacity: 0.9; }
 
+/* [IA #05] Consultei o Gemini sobre como melhorar o destaque de foco pelo teclado sem prejudicar o visual; apliquei :focus-visible com outline. */
 button:focus-visible, input:focus-visible, select:focus-visible {
   outline: 3px solid var(--cor-secundaria);
   outline-offset: 2px;

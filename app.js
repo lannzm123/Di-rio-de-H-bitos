@@ -7,7 +7,7 @@ const form = $('#form-habitos');
 const listaRegistros = $('#lista-registros');
 const temaBotao = $('#tema-botao');
 
-// [IA #01] Leitura segura do localStorage com try/catch
+// [IA #06] Consultei o Gemini sobre como evitar que o app quebre se o localStorage estiver vazio ou corrompido; envolvi o JSON.parse em try/catch.
 function carregarDados() {
   try {
     return JSON.parse(localStorage.getItem('checkins_habitos')) || [];
@@ -18,14 +18,12 @@ function carregarDados() {
 
 let registros = carregarDados();
 
-// Alterna entre as 3 telas: início, adicionar check-in e histórico
 function abrirTela(telaAtiva) {
   telaInicio.hidden = telaAtiva !== telaInicio;
   telaCheckin.hidden = telaAtiva !== telaCheckin;
   telaHistorico.hidden = telaAtiva !== telaHistorico;
 }
 
-// Tema claro/escuro salvo no navegador
 if (localStorage.getItem('tema_escuro') === 'true') {
   document.body.classList.add('tema-escuro');
   temaBotao.textContent = 'Tema Claro';
@@ -37,19 +35,18 @@ temaBotao.addEventListener('click', () => {
   localStorage.setItem('tema_escuro', escuro);
 });
 
-// [IA #02] Conversão de data sem erro de fuso horário (GMT-3)
+// [IA #08] Consultei o Gemini sobre fuso horário em Date e contagem de sequência; usei split("-") e dividi a diferença de datas por 86400000.
 const paraDataLocal = (iso) => {
   const [ano, mes, dia] = iso.split('-').map(Number);
   return new Date(ano, mes - 1, dia);
 };
 
-const formatarDataBR = (iso) => iso.split('-').reverse().join('/');
+const formatarDataBR = (iso) => paraDataLocal(iso).toLocaleDateString('pt-BR');
 
-// Proteção contra XSS ao usar template literals
+// [IA #07] Consultei o Gemini para prevenir injeção de HTML (XSS) ao usar template literals com innerHTML; criei a função escaparHTML.
 const escaparHTML = (texto) =>
   texto.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-// Navegação pelos botões
 $('#botao-checkin-do-dia').addEventListener('click', () => {
   const hoje = new Date();
   $('#local-data').value = `${hoje.getFullYear()}-${String(hoje.getMonth() + 1).padStart(2, '0')}-${String(hoje.getDate()).padStart(2, '0')}`;
@@ -71,7 +68,6 @@ $('#botao-voltar-historico').addEventListener('click', () => {
   abrirTela(telaInicio);
 });
 
-// Salvar check-in e abrir o histórico
 form.addEventListener('submit', (e) => {
   e.preventDefault();
   const erroEl = $('#mensagem-erro');
@@ -84,8 +80,8 @@ form.addEventListener('submit', (e) => {
   const exercicio = $('#local-exercicio').checked;
   const obs = $('#local-obs').value.trim();
 
-  if (!data || isNaN(estudo) || isNaN(sono) || isNaN(agua)) {
-    erroEl.textContent = 'Preencha todos os campos obrigatórios.';
+  if (!data || isNaN(estudo) || isNaN(sono) || isNaN(agua) || estudo < 0 || sono < 0 || agua < 0) {
+    erroEl.textContent = 'Preencha todos os campos obrigatórios com valores válidos.';
     return;
   }
 
@@ -116,12 +112,23 @@ function atualizarResumo() {
   const qtdExercicios = semana.filter((r) => r.exercicio).length;
   $('#resumo-exercicio').textContent = qtdExercicios === 1 ? '1 vez' : `${qtdExercicios} vezes`;
 
-  let seq = registros.length ? 1 : 0;
-  for (let i = 0; i < registros.length - 1; i++) {
-    const diff = Math.round((paraDataLocal(registros[i].data) - paraDataLocal(registros[i + 1].data)) / 86400000);
-    if (diff === 1) seq++;
-    else break;
+  let seq = 0;
+  if (registros.length > 0) {
+    const hoje = new Date();
+    hoje.setHours(0, 0, 0, 0);
+
+    const diffHoje = Math.round((hoje - paraDataLocal(registros[0].data)) / 86400000);
+
+    if (diffHoje === 0 || diffHoje === 1) {
+      seq = 1;
+      for (let i = 0; i < registros.length - 1; i++) {
+        const diff = Math.round((paraDataLocal(registros[i].data) - paraDataLocal(registros[i + 1].data)) / 86400000);
+        if (diff === 1) seq++;
+        else break;
+      }
+    }
   }
+
   $('#resumo-sequencia').textContent = seq === 1 ? '1 Dia' : `${seq} Dias`;
 }
 
@@ -167,7 +174,7 @@ function renderizarLista() {
     : '<p class="card-nota">Nenhum check-in encontrado.</p>';
 }
 
-// [IA #03] Delegação de eventos com closest() e stopPropagation()
+// [IA #09] Consultei o Gemini sobre delegação de eventos em botões criados dinamicamente; usei closest('button[data-acao="excluir"]') e e.stopPropagation().
 listaRegistros.addEventListener('click', (e) => {
   const btn = e.target.closest('button[data-acao="excluir"]');
   if (btn) {
