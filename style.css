@@ -52,7 +52,7 @@ body {
   z-index: 1000;
 }
 
-.logo, .acoes-topo, .check-exercicio {
+.logo, .acoes-topo, .check-exercicio, .card-cabecalho, .card-rodape, .pilulas-habitos {
   display: flex;
   align-items: center;
 }
@@ -68,14 +68,14 @@ body {
   order: -1;
 }
 
-.texto-logo, .sequencia, .locais, .local, .linha-secundaria, .entrada-checkins {
+.texto-logo, .sequencia, .locais, .local, .linha-secundaria, .entrada-checkins, .card-checkin {
   display: flex;
   flex-direction: column;
 }
 
 .texto-logo { justify-content: center; line-height: 1; gap: 8px; }
 .texto-logo h1 { font-size: 24px; }
-.texto-logo span, .resumo-titulo, .mensagem-erro { font-size: 13px; }
+.texto-logo span, .resumo-titulo, .mensagem-erro, .card-nota, .card-rodape span { font-size: 13px; }
 .sequencia { align-items: flex-end; gap: 4px; }
 
 .geral {
@@ -138,13 +138,14 @@ body.tema-escuro .resumo-valor { color: var(--cor-secundaria); }
   padding: 25px;
 }
 
-.topo-tela {
+.topo-tela, .card-cabecalho, .card-rodape {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 25px;
   gap: 15px;
 }
+
+.topo-tela { margin-bottom: 25px; }
 
 .entrada-de-dados, .filtro-checkin {
   display: grid;
@@ -170,15 +171,55 @@ input[type="date"], input[type="number"], input[type="text"], input[type="search
 .mensagem-erro { color: #c0392b; margin-bottom: 15px; }
 .entrada-checkins { gap: 15px; }
 
-.entrada-checkins article, .entrada-checkins > div {
+.card-checkin {
   background-color: var(--cor-fundo);
   border: 3px solid var(--cor-borda);
   border-radius: 10px;
   padding: 15px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
+  gap: 12px;
+}
+
+.card-cabecalho span {
+  font-size: 12px;
+  padding: 4px 8px;
+  border: 2px solid var(--cor-borda);
+  border-radius: 6px;
+  background-color: var(--cor-card);
+}
+
+.card-cabecalho span.completo {
+  background-color: var(--cor-primaria);
+  color: var(--cor-texto-claro);
+}
+
+.pilulas-habitos {
+  list-style: none;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pilulas-habitos li {
+  font-size: 12px;
+  padding: 5px 10px;
+  border: 2px solid var(--cor-borda);
+  border-radius: 6px;
+  background-color: var(--cor-card);
+}
+
+.btn-excluir {
+  padding: 6px 12px;
+  font-size: 12px;
+  background-color: #c0392b;
+  color: var(--cor-texto-claro);
+}
+
+.rodape {
+  max-width: 1050px;
+  margin: 40px auto 0;
+  padding: 15px;
+  text-align: center;
+  font-size: 12px;
+  border-top: 3px solid var(--cor-borda);
 }
 
 @media (max-width: 768px) {
